@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Dark Mode (Default) ────────────────────────────── */
+  :root,
+  .dark {
+    --background: 220 20% 7%;
+    --foreground: 210 40% 96%;
+    --card: 220 18% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 220 18% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 199 78% 48%;
+    --primary-foreground: 220 20% 7%;
+    --secondary: 220 16% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 220 14% 14%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 199 90% 55%;
+    --accent-foreground: 220 20% 7%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 16% 18%;
+    --input: 220 16% 18%;
+    --ring: 199 78% 48%;
+    --radius: 0.75rem;
+
+    --gradient-blue: linear-gradient(135deg, hsl(199, 78%, 48%), hsl(210, 100%, 70%));
+    --gradient-blue-dark: linear-gradient(135deg, hsl(220, 20%, 7%), hsl(220, 30%, 15%), hsl(199, 40%, 20%));
+    --gradient-card: linear-gradient(145deg, hsl(220, 18%, 12%), hsl(220, 18%, 8%));
+    --gradient-hero: linear-gradient(180deg, transparent 0%, hsl(220, 20%, 7%) 100%);
+  }
+
+  /* ── Light Mode ──────────────────────────────────────── */
+  .light {
+    --background: 210 25% 97%;
+    --foreground: 220 20% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 12%;
+    --primary: 199 78% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 93%;
+    --secondary-foreground: 220 20% 12%;
+    --muted: 210 18% 90%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 199 90% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 18% 85%;
+    --input: 210 18% 85%;
+    --ring: 199 78% 42%;
+    --radius: 0.75rem;
+
+    --gradient-blue: linear-gradient(135deg, hsl(199, 78%, 42%), hsl(210, 90%, 55%));
+    --gradient-blue-dark: linear-gradient(135deg, hsl(210, 25%, 97%), hsl(210, 20%, 90%), hsl(199, 30%, 85%));
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%), hsl(210, 18%, 96%));
+    --gradient-hero: linear-gradient(180deg, transparent 0%, hsl(210, 25%, 97%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    cursor: none !important;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-blue);
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-blue);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50;
+  }
+
+  .section-label {
+    @apply text-sm font-medium tracking-widest uppercase gradient-text;
+  }
+
+  /* ── Skeleton Loading ────────────────────────────────── */
+  .skeleton {
+    @apply bg-muted rounded-xl overflow-hidden relative;
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(var(--primary) / 0.06) 50%,
+      transparent 100%
+    );
+    animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  }
+
+  @keyframes skeleton-shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+}

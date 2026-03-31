@@ -1,0 +1,68 @@
+import type { Film } from "@/types";
+
+export const films: Film[] = [
+    {
+        title: "Inside Out",
+        year: "2015",
+        genre: "Animation, Comedy, Drama",
+        rating: 8.1,
+        desc: "After young Riley is uprooted from her Midwest life and moved to San Francisco, her emotions conflict on how best to navigate a new city, house, and school.",
+        poster: "https://i.pinimg.com/736x/1d/5b/1a/1d5b1a0fc4e4a252ed765c73bb323975.jpg",
+    },
+    {
+        title: "Brave",
+        year: "2012",
+        genre: "Animation, Adventure, Comedy",
+        rating: 7.1,
+        desc: "Determined to make her own path in life, Princess Merida defies a custom that brings chaos to her kingdom.",
+        poster: "https://i.pinimg.com/564x/b4/ed/02/b4ed0257e573fde19e1879d791959d44.jpg",
+    },
+    {
+        title: "Toy Story 3",
+        year: "2010",
+        genre: "Animation, Adventure, Comedy",
+        rating: 8.3,
+        desc: "The toys are mistakenly delivered to a day-care center instead of the attic right before Andy leaves for college.",
+        poster: "https://i.pinimg.com/564x/01/8e/1a/018e1ac8c51ee51d807e382e50676fd7.jpg",
+    },
+    {
+        title: "Up",
+        year: "2009",
+        genre: "Animation, Adventure, Comedy",
+        rating: 8.3,
+        desc: "78-year-old Carl Fredricksen travels to Paradise Falls in his house equipped with balloons, inadvertently taking a young stowaway.",
+        poster: "https://image.tmdb.org/t/p/w500/vpbaStTMt8qqXaEgnOR2EE4DNJk.jpg",
+    },
+    {
+        title: "WALL·E",
+        year: "2008",
+        genre: "Animation, Adventure, Family",
+        rating: 8.4,
+        desc: "In the distant future, a small waste-collecting robot inadvertently embarks on a space journey that will ultimately decide the fate of mankind.",
+        poster: "https://image.tmdb.org/t/p/w500/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
+    },
+    {
+        title: "The Incredibles",
+        year: "2004",
+        genre: "Animation, Action, Adventure",
+        rating: 8.0,
+        desc: "A family of undercover superheroes, while trying to live the quiet suburban life, are forced into action to save the world.",
+        poster: "https://image.tmdb.org/t/p/w500/2LqaLgk4Z226KkgPJuiOQ58wvrm.jpg",
+    },
+    {
+        title: "Monsters, Inc.",
+        year: "2001",
+        genre: "Animation, Adventure, Comedy",
+        rating: 8.1,
+        desc: "In order to power the city, monsters have to scare children so that they scream. However, the children are actually considered toxic.",
+        poster: "https://i.pinimg.com/564x/ca/50/b3/ca50b39d8ed57720459e9d3004d85ff1.jpg",
+    },
+    {
+        title: "A Bug's Life",
+        year: "1998",
+        genre: "Animation, Adventure, Comedy",
+        rating: 7.2,
+        desc: "A misfit ant, looking for warriors to save his colony from greedy grasshoppers, recruits a group of bugs that turn out to be circus performers.",
+        poster: "https://i.ebayimg.com/images/g/FDoAAOSwc15eeS8H/s-l1200.jpg",
+    },
+];
